@@ -1,0 +1,11 @@
+# Folders
+.venv/
+new_ume/
+new-validation/
+datasets/
+models/
+old_models/
+
+# Files
+*.tflite
+*.zip
