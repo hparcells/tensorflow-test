@@ -4,14 +4,15 @@ import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
 from tensorflow.keras.models import Sequential
+from keras.callbacks import EarlyStopping
 
 import pathlib
 
-data_dir = pathlib.Path('datasets/_raw/good-bad-focus')
+data_dir = pathlib.Path('datasets/good-bad-focus-big')
 
 BATCH_SIZE = 32
-IMAGE_HEIGHT = 180
-IMAGE_WIDTH = 180
+IMAGE_HEIGHT = 360
+IMAGE_WIDTH = 360
 
 train_ds = tf.keras.utils.image_dataset_from_directory(
     data_dir,
@@ -45,14 +46,20 @@ num_classes = len(class_names)
 model = Sequential([
     layers.Rescaling(1./255),
 
-    layers.Conv2D(256, 3, padding='same', activation='relu'),
+    layers.Conv2D(32, 3, padding='same', activation='relu'),
     layers.MaxPooling2D(),
-    layers.Conv2D(512, 3, padding='same', activation='relu'),
-    layers.MaxPooling2D(),
-    layers.Conv2D(1024, 3, padding='same', activation='relu'),
-    layers.MaxPooling2D(),
-    layers.Conv2D(2048, 3, padding='same', activation='relu'),
-    layers.MaxPooling2D(),
+    # layers.Conv2D(64, 3, padding='same', activation='relu'),
+    # layers.MaxPooling2D(),
+    # layers.Conv2D(128, 3, padding='same', activation='relu'),
+    # layers.MaxPooling2D(),
+    # layers.Conv2D(256, 3, padding='same', activation='relu'),
+    # layers.MaxPooling2D(),
+    # layers.Conv2D(512, 3, padding='same', activation='relu'),
+    # layers.MaxPooling2D(),
+    # layers.Conv2D(1024, 3, padding='same', activation='relu'),
+    # layers.MaxPooling2D(),
+    # layers.Conv2D(2048, 3, padding='same', activation='relu'),
+    # layers.MaxPooling2D(),
 
     layers.Dropout(0.2),
     layers.Flatten(),
@@ -60,19 +67,30 @@ model = Sequential([
     layers.Dense(num_classes, name="outputs")
 ])
 
+optimizer= tf.keras.optimizers.Adam(
+    learning_rate=0.001
+)
+
+early_stopping = EarlyStopping(
+    monitor='val_loss',
+    patience=10,
+    restore_best_weights=True
+)
+
 model.compile(
-    optimizer='adam',
+    optimizer=optimizer,
     loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
     metrics=['accuracy']
 )
 
 model.summary()
 
-epochs = 8
+epochs = 3
 history = model.fit(
     train_ds,
     validation_data=val_ds,
-    epochs=epochs
+    epochs=epochs,
+    callbacks=[early_stopping]
 )
 
 # Convert the model.

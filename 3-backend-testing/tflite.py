@@ -7,8 +7,13 @@ os.environ['TF_CPP_MIN_LOG_LEVEL'] = '1'
 
 import tensorflow as tf
 
+TF_MODEL_FILE_PATH = 'models/good-bad-focus-5-64-16.tflite'
 CLASS_NAMES = ['bad', 'good']
-TF_MODEL_FILE_PATH = 'model.tflite'
+
+# CLASS_NAMES = ['bad-alignment', 'bad-color', 'bad-debris', 'bad-defocus', 'bad-focus', 'good-alignment', 'good-color', 'good-debris', 'good-defocus', 'good-focus']
+# TF_MODEL_FILE_PATH = 'models/good-bad-focus-5-64-16.tflite'
+# TF_MODEL_FILE_PATH = 'models/good-bad-focus-5-2048-32.tflite'
+
 
 # Set up interpreter.
 interpreter = tf.lite.Interpreter(model_path=TF_MODEL_FILE_PATH)

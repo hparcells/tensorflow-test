@@ -7,5 +7,10 @@ models/
 old_models/
 
 # Files
+*.csv
+*.jfif
+*.jpg
+*.jpeg
 *.tflite
+*.xlsx
 *.zip
